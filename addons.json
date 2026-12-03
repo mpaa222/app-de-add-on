@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "Meu primeiro add-on",
+    "autor": "Eu",
+    "tipo": "Add-on",
+    "tamanho": "5 MB",
+    "versao": "1.0",
+    "categoria": "Add-ons",
+    "nota": 5,
+    "descricao": "Troque este texto pela descrição do seu add-on.",
+    "destaques": ["Primeiro destaque", "Segundo destaque"],
+    "arquivo": "meu_addon.mcpack"
+  },
+  {
+    "nome": "Minhas texturas",
+    "autor": "Eu",
+    "tipo": "Texturas",
+    "tamanho": "20 MB",
+    "versao": "1.0",
+    "categoria": "Texturas",
+    "nota": 5,
+    "descricao": "Troque este texto pela descrição das suas texturas.",
+    "destaques": ["Visual novo", "Cores mais vivas"],
+    "arquivo": "minhas_texturas.mcpack"
+  }
+]
