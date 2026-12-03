@@ -1,0 +1,29 @@
+name: Gerar APK
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir o projeto
+        run: unzip -oq project.zip
+      - name: Copiar seus add-ons e a lista
+        run: |
+          mkdir -p app/src/main/assets/addons
+          if [ -d addons ]; then cp -r addons/. app/src/main/assets/addons/; fi
+          if [ -f addons.json ]; then cp addons.json app/src/main/assets/addons.json; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Compilar
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeusMods-apk
+          path: app/build/outputs/apk/debug/*.apk
